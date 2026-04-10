@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Game sederhanaa</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+/* HEADER */
+header{
+background: linear-gradient(to right,#DD7BDF,#B3BFFF);
+color:white;
+padding:20px;
+font-family: Karmina sans;
+}
+
+header h1{
+display:inline;
+}
+
+nav{
+float:right;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+font-size:16px;
+margin-left:20px;
+cursor:pointer;
+}
+
+nav button:hover{
+text-decoration:underline;
+}
+
+/* CONTAINER */
+.container{
+background:#934790;
+min-height:500px;
+padding:40px;
+text-align:center;
+color:white;
+}
+
+/* HOME */
+.home img{
+width:400px;
+border-radius:10px;
+margin-top:20px;
+}
+
+/* BIODATA */
+.creator{
+display:flex;
+justify-content:center;
+gap:50px;
+margin-top:30px;
+font-family: Karmina Sans;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+width:220px;
+color:black;
+font-family: Times New Roman;
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+margin-bottom:10px;
+object-fit: cover;
+}
+
+h2 {
+color: #FFF58A; 
+font-size: 28px; 
+text-transform: uppercase; 
+border-bottom: 2px solid white; 
+padding-bottom: 10px;
+font-family: Karmina sans;
+}
+
+/* TIC TAC TOE */
+.board{
+display:grid;
+grid-template-columns:repeat(3,100px);
+gap:5px;
+justify-content:center;
+margin-top:20px;
+}
+
+.cell{
+width:100px;
+height:100px;
+background:white;
+font-size:40px;
+text-align:center;
+line-height:100px;
+cursor:pointer;
+color:black;
+}
+
+/* TEBAK ANGKA */
+input{
+padding:10px;
+margin-top:10px;
+}
+
+button.play{
+padding:10px 20px;
+margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+background:#FFF58A;
+padding:20px;
+}
+
+footer ul{
+list-style:none;
+padding:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1 onclick="showPage('home')" style="cursor:pointer;">Game kuyy!!</h1>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('biodata')">Biodata</button>
+<button onclick="showPage('tic')">Tic Tac Toe</button>
+<button onclick="showPage('angka')">Tebak Angka</button>
+</nav>
+
+<div style="clear:both"></div>
+
+</header>
+
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="home">
+
+<h2>Hay Gamerszzz!</h2>
+
+<img src="https://drive.google.com/thumbnail?id=11WzHGfCQnlZ2DTilzUYngTLNhXq57zHz&sz=w500">
+
+<p>Coba mainin dehhh!</p>
+
+</div>
+
+
+<!-- BIODATA -->
+<div id="biodata" style="display:none">
+
+<h2>Biodata Creator</h2>
+
+<div class="creator">
+
+<div class="card">
+<img src="https://drive.google.com/thumbnail?id=1gT1kkc11he-dUvITlvQsNmRR54LSj8nG&sz=w500">
+<h3>Risma Khairiyah</h3>
+<p>NIM : 2403421021</p>
+<p>Jurusan : Teknik Elektro</p>
+</div>
+
+<div class="card">
+<img src="https://drive.google.com/thumbnail?id=1CazWbaOWmXAh9x-3Ncw9QjTUPSanfd6E&sz=w500">
+<h3>Rizka Maulidya N.</h3>
+<p>NIM : 2403421035</p>
+<p>Jurusan : Teknik Elektro</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TIC TAC TOE -->
+<div id="tic" style="display:none">
+
+<h2>Game Tic Tac Toe</h2>
+
+<div class="board">
+
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+<div class="cell" onclick="move(this)"></div>
+
+</div>
+
+<p id="status">Giliran: X</p>
+
+<button class="reset" onclick="resetGame()">Reset Game</button>
+
+</div>
+
+
+<!-- TEBAK ANGKA -->
+<div id="angka" style="display:none">
+
+<h2>Game Tebak Angka</h2>
+
+<p>Tebak angka dari 1 sampai 100</p>
+
+<input type="number" id="guess">
+
+<br>
+
+<button class="play" onclick="check()">Tebak</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<b>Gamerszzzz</b>
+
+<ul>
+<li>Instagram : @sunny.ris</li>
+<li>Instagram : @rizkaa.mnz</li>
+</ul>
+
+</footer>
+
+
+<script>
+
+/* MENU */
+function showPage(page){
+
+document.getElementById("home").style.display="none"
+document.getElementById("biodata").style.display="none"
+document.getElementById("tic").style.display="none"
+document.getElementById("angka").style.display="none"
+
+document.getElementById(page).style.display="block"
+
+}
+
+/* TIC TAC TOE */
+let turn="X"
+let gameOver=false
+
+function move(cell){
+
+if(cell.innerHTML=="" && !gameOver){
+
+cell.innerHTML=turn
+
+checkWinner()
+
+turn = turn=="X" ? "O" : "X"
+
+if(!gameOver){
+document.getElementById("status").innerHTML="Giliran: "+turn
+}
+
+}
+
+}
+
+function checkWinner(){
+
+let cells=document.getElementsByClassName("cell")
+
+let win=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+]
+
+for(let i=0;i<win.length;i++){
+
+let a=cells[win[i][0]].innerHTML
+let b=cells[win[i][1]].innerHTML
+let c=cells[win[i][2]].innerHTML
+
+if(a!="" && a==b && b==c){
+
+document.getElementById("status").innerHTML=a+" Menang!"
+gameOver=true
+
+}
+
+}
+
+}
+
+function resetGame(){
+
+let cells=document.getElementsByClassName("cell")
+
+for(let i=0;i<cells.length;i++){
+cells[i].innerHTML=""
+}
+
+turn="X"
+gameOver=false
+
+document.getElementById("status").innerHTML="Giliran: X"
+
+}
+/* TEBAK ANGKA */
+let random = Math.floor(Math.random()*100)+1
+
+function check(){
+
+let guess = document.getElementById("guess").value
+
+if(guess == random){
+
+document.getElementById("result").innerHTML="Benar!"
+
+}
+
+else if(guess > random){
+
+document.getElementById("result").innerHTML="Terlalu besar"
+
+}
+
+else{
+
+document.getElementById("result").innerHTML="Terlalu kecil"
+
+}
+
+}
+
+
+</script>
+
+</body>
+</html>
